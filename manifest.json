@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "RTL Support for Claude",
+  "description": "پشتیبانی از متن راست‌به‌چپ در پاسخ‌های Claude",
+  "version": "1.0",
+  "permissions": ["activeTab", "storage"],
+  "host_permissions": [
+    "https://claude.ai/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://claude.ai/*"],
+      "js": ["content.js"],
+      "css": ["rtl.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "RTL Support"
+  }
+}
